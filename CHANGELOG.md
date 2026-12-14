@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/).
 
+## [0.1.2] - 2026-12-15
+
+### Added
+- ESLint (stylish) parser: rule id, message, file:line, error/warning severity.
+- docs/codex-prompts.md + docs/codex-workflows.md (Codex maintainer workflows).
+
+### Changed
+- README refreshed (7 parsers, live PyPI install, Codex docs links).
+
 ## [0.1.1] - 2026-12-15
 
 ### Added

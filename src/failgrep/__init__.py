@@ -1,2 +1,2 @@
 """failgrep: find the failures, skip the noise."""
-__version__ = "0.1.1"
+__version__ = "0.1.2"

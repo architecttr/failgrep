@@ -1,0 +1,8 @@
+/home/runner/work/app/src/app.js
+  12:5   error    'foo' is not defined                   no-undef
+  20:1   warning  Unexpected console statement           no-console
+
+/home/runner/work/app/src/util.js
+  3:10   error    'bar' is assigned a value but never used  no-unused-vars
+
+✖ 3 problems (2 errors, 1 warning)

@@ -172,11 +172,34 @@ def parse_generic(text: str):
     return _dedupe(failures)
 
 
+def parse_eslint(text: str):
+    failures = []
+    current = ""
+    problem = re.compile(r"^\s+(\d+):(\d+)\s+(error|warning)\s+(.+?)\s{2,}([\w@/-]+)\s*$")
+    seen = set()
+    for line in text.splitlines():
+        if not line.strip():
+            continue
+        m = problem.match(line)
+        if m:
+            ln, col, sev, msg, rule = m.groups()
+            f = Failure("eslint", rule, msg.strip(),
+                        f"{current}:{ln}" if current else "",
+                        "error" if sev == "error" else "warning")
+            k = (f.name, f.message, f.location)
+            if k not in seen:
+                seen.add(k); failures.append(f)
+        elif not line[0].isspace() and "problem" not in line:
+            current = line.strip()
+    return failures
+
+
 PARSERS = {
     "pytest": parse_pytest,
     "jest": parse_jest,
     "go": parse_go,
     "cargo": parse_cargo,
     "tsc": parse_tsc,
+    "eslint": parse_eslint,
     "generic": parse_generic,
 }

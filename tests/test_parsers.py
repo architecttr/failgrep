@@ -15,6 +15,7 @@ def load(name):
     ("cargo.log", "cargo"),
     ("tsc.log", "tsc"),
     ("traceback.log", "generic"),
+    ("eslint.log", "eslint"),
 ])
 def test_detection(fixture, expected):
     assert detect_framework(load(fixture)) == expected
@@ -76,3 +77,14 @@ def test_truncation():
         f"FAILED tests/t.py::test_{i} - err" for i in range(30))
     r = extract(many, max_failures=5)
     assert len(r.failures) == 5 and r.truncated
+
+
+def test_eslint():
+    r = extract(load("eslint.log"))
+    assert r.framework == "eslint"
+    assert len(r.failures) == 3
+    assert sum(f.kind == "error" for f in r.failures) == 2
+    assert sum(f.kind == "warning" for f in r.failures) == 1
+    assert r.failures[0].name == "no-undef"
+    assert r.failures[0].location.endswith(":12")
+    assert "'foo' is not defined" in r.failures[0].message

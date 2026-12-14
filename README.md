@@ -40,8 +40,9 @@ CI logs are 99% noise. Humans scroll forever; AI agents (Codex, Claude Code, …
 | go test | ✅ | `--- FAIL:` tests, file:line, package failures |
 | cargo test | ✅ | FAILED tests, panic location + message |
 | TypeScript (tsc) | ✅ | `error TSxxxx` diagnostics, file:line |
+| ESLint (stylish) | ✅ | rule id, message, file:line, error/warning |
 | generic | ✅ (heuristic) | Python tracebacks, explicit error/fatal lines |
-| ESLint · Maven/Gradle · .NET · RSpec · PHPUnit | 🗺️ [roadmap](ROADMAP.md) | help wanted! |
+| Maven/Gradle · .NET · RSpec · PHPUnit | 🗺️ [roadmap](ROADMAP.md) | help wanted! |
 
 Auto-detection is conservative; force a parser with `--framework`.
 
@@ -52,7 +53,7 @@ pytest 2>&1 | failgrep                 # stdin
 failgrep ci.log                        # file
 failgrep ci.log --format md            # Markdown -> $GITHUB_STEP_SUMMARY
 failgrep ci.log --format json          # structured context for an AI agent
-failgrep ci.log --framework go         # force parser (default: auto)
+failgrep ci.log --framework eslint     # force parser (default: auto)
 failgrep ci.log --max-failures 50      # default cap 20
 failgrep ci.log --exit-zero            # never fail the pipeline
 ```
@@ -67,7 +68,7 @@ failgrep ci.log --exit-zero            # never fail the pipeline
 
 - name: Distill failures into the job summary
   if: always()
-  uses: architecttr/failgrep@v0.1.1
+  uses: architecttr/failgrep@v0.1.2
   with:
     log-path: pytest.log
 ```
@@ -86,14 +87,14 @@ On the [roadmap](ROADMAP.md): `failgrep suggest` — an **opt-in** Codex command
 
 ## 🧭 Maintained with Codex
 
-Applying to [Codex for Open Source](https://openai.com/form/codex-for-oss/). Planned maintainer workflows:
-1. **Parser growth** — Codex drafts parsers from sample logs in issues (fixture + tests + PR).
-2. **PR review & triage** — Codex reviews against [AGENTS.md](AGENTS.md) and reproduces misses.
-3. **Releases** — Codex drafts notes from conventional commits.
+Applying to [Codex for Open Source](https://openai.com/form/codex-for-oss/). How we actually use Codex:
+- 📄 [docs/codex-workflows.md](docs/codex-workflows.md) — parser growth, PR review, releases.
+- 🧾 [docs/codex-prompts.md](docs/codex-prompts.md) — ready-to-run prompts.
+- 🤖 [AGENTS.md](AGENTS.md) — agent conventions Codex reads.
 
 ## 🗺 Roadmap & 🤝 Contributing
 
-Early but working (v0.1.1): 6 parsers, 21 tests, CI, GitHub Action, PyPI. Adding a framework parser is a self-contained **good first issue** — see [CONTRIBUTING.md](CONTRIBUTING.md) and [ROADMAP.md](ROADMAP.md).
+Early but working (v0.1.2): **7 parsers, 23 tests**, CI, GitHub Action, live on PyPI. Adding a framework parser is a self-contained **good first issue** — see [CONTRIBUTING.md](CONTRIBUTING.md) and [ROADMAP.md](ROADMAP.md).
 
 ## 📄 License
 

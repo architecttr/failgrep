@@ -30,7 +30,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("file", nargs="?", help="log file (default: stdin)")
     p.add_argument("--format", choices=sorted(RENDERERS), default="text")
     p.add_argument("--framework", default="auto",
-                   choices=["auto", "pytest", "jest", "go", "cargo", "tsc", "generic"])
+                   choices=["auto", "pytest", "jest", "go", "cargo", "tsc", "eslint", "generic"])
     p.add_argument("--max-failures", type=int, default=20)
     p.add_argument("--exit-zero", action="store_true",
                    help="always exit 0 (useful in CI summaries)")

@@ -28,6 +28,10 @@ def detect_framework(text: str) -> str:
         return "cargo"
     if "Test Suites:" in text or "\u25cf " in text or re.search(r"^\s*FAIL\s+\S+", text, re.M):
         return "jest"
+    if "\u2716" in text and "problem" in text:
+        return "eslint"
+    if re.search(r"^\s+\d+:\d+\s+(error|warning)\s+.+\s{2,}[\w@/-]+\s*$", text, re.M):
+        return "eslint"
     return "generic"
 
 
