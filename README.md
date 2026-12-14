@@ -68,7 +68,7 @@ failgrep ci.log --exit-zero            # never fail the pipeline
 
 - name: Distill failures into the job summary
   if: always()
-  uses: architecttr/failgrep@v0.1.2
+  uses: architecttr/failgrep@v0.1.3
   with:
     log-path: pytest.log
 ```
@@ -95,6 +95,19 @@ Applying to [Codex for Open Source](https://openai.com/form/codex-for-oss/). How
 ## 🗺 Roadmap & 🤝 Contributing
 
 Early but working (v0.1.2): **7 parsers, 23 tests**, CI, GitHub Action, live on PyPI. Adding a framework parser is a self-contained **good first issue** — see [CONTRIBUTING.md](CONTRIBUTING.md) and [ROADMAP.md](ROADMAP.md).
+
+## 🧩 Agent Skill (Codex / Claude Code)
+
+failgrep ships as an [Agent Skill](https://agentskills.io). Codex auto-discovers it from `.agents/skills/` in this repo; Claude Code from `.claude/skills/`.
+
+Install for all your projects (personal skill):
+
+```powershell
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.agents\skills\failgrep" | Out-Null
+Copy-Item .agents\skills\failgrep\SKILL.md "$env:USERPROFILE\.agents\skills\failgrep\SKILL.md"
+```
+
+Then in Codex: `$failgrep` (or `/skills`) - or let it activate automatically when a build fails.
 
 ## 📄 License
 

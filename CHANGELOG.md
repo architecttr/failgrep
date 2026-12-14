@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/).
 
+## [0.1.3] - 2026-12-15
+
+### Added
+- Agent Skill: .agents/skills/failgrep (Codex) + .claude/skills/failgrep (Claude Code), following the open Agent Skills standard.
+
 ## [0.1.2] - 2026-12-15
 
 ### Added

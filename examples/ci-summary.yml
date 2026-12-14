@@ -14,6 +14,6 @@ jobs:
         run: pytest 2>&1 | tee pytest.log
       - name: Distill failures into the job summary
         if: always()
-        uses: architecttr/failgrep@v0.1.2
+        uses: architecttr/failgrep@v0.1.3
         with:
           log-path: pytest.log
