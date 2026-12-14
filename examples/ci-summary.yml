@@ -1,0 +1,22 @@
+# Example: put a distilled failure summary on every CI run page.
+# Copy this into your repo at .github/workflows/tests.yml
+name: tests
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e . pytest
+      - name: Run tests (capture the log)
+        run: pytest 2>&1 | tee pytest.log
+      - name: Distill failures into the job summary
+        if: always()
+        uses: architecttr/failgrep@v0.1.0
+        with:
+          log-path: pytest.log

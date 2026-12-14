@@ -1,0 +1,8 @@
+=== RUN   TestParseConfig
+--- PASS: TestParseConfig (0.00s)
+=== RUN   TestConnectRetry
+--- FAIL: TestConnectRetry (0.02s)
+    client_test.go:41: expected 3 retries, got 1
+FAIL
+FAIL	github.com/acme/app/client	0.045s
+ok  	github.com/acme/app/config	0.012s

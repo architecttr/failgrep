@@ -1,0 +1,17 @@
+running 12 tests
+test parser::tests::parses_empty ... ok
+test parser::tests::parses_header ... FAILED
+test lexer::tests::tokenizes ... ok
+
+failures:
+
+---- parser::tests::parses_header stdout ----
+thread 'parser::tests::parses_header' panicked at src/parser.rs:88:9:
+assertion `left == right` failed
+  left: 3
+ right: 5
+
+failures:
+    parser::tests::parses_header
+
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out

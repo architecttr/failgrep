@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Roadmap & good first issues
+    url: https://github.com/architecttr/failgrep/blob/main/ROADMAP.md
+    about: Pick up a well-specified task (adding a parser is a great first PR)

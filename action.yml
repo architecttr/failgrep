@@ -1,0 +1,42 @@
+name: failgrep
+description: Distill noisy CI/test logs down to the failures that matter.
+author: failgrep contributors
+branding:
+  icon: search
+  color: red
+
+inputs:
+  log-path:
+    description: Path to the log file to distill
+    required: true
+  summary:
+    description: Append a Markdown summary to the job summary page
+    default: "true"
+
+outputs:
+  failure-count:
+    description: Number of failures found
+    value: ${{ steps.distill.outputs.failure-count }}
+
+runs:
+  using: composite
+  steps:
+    - run: python -m pip install --quiet "${{ github.action_path }}"
+      shell: bash
+    - id: distill
+      shell: python
+      env:
+        FG_LOG: ${{ inputs.log-path }}
+        FG_SUMMARY: ${{ inputs.summary }}
+      run: |
+        import os, pathlib
+        from failgrep.core import extract
+        from failgrep.render import render_markdown
+        text = pathlib.Path(os.environ["FG_LOG"]).read_text(encoding="utf-8", errors="replace")
+        result = extract(text)
+        if os.environ.get("FG_SUMMARY", "true") == "true":
+            with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+                f.write(render_markdown(result) + "\n")
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+            f.write(f"failure-count={len(result.failures)}\n")
+        print(f"failgrep: {len(result.failures)} failure(s) [{result.framework}]")

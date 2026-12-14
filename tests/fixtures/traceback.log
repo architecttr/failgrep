@@ -1,0 +1,9 @@
+Starting worker pool with 4 workers
+Worker 3 ready
+Traceback (most recent call last):
+  File "app/worker.py", line 51, in run
+    payload = decode(msg)
+  File "app/codec.py", line 12, in decode
+    raise ValueError("invalid checksum")
+ValueError: invalid checksum
+Shutting down

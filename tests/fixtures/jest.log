@@ -1,0 +1,22 @@
+PASS src/utils/format.test.js
+FAIL src/auth/session.test.js
+  ● Session › refreshes token before expiry
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "valid"
+    Received: "expired"
+
+      at Object.<anonymous> (src/auth/session.test.js:42:19)
+
+FAIL src/api/client.test.js
+  ● API client › retries on 502
+
+    thrown: "Exceeded timeout of 5000 ms for a test."
+
+      at src/api/client.test.js:88:3
+
+Test Suites: 2 failed, 1 passed, 3 total
+Tests:       2 failed, 14 passed, 16 total
+Snapshots:   0 total
+Time:        6.221 s
