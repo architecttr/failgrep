@@ -1,4 +1,4 @@
-# failgrep
+# FailGrep
 
 **Find the failures, skip the noise.** Distill 10,000-line CI logs down to the 20 lines that matter — for humans *and* AI coding agents.
 
