@@ -5,7 +5,7 @@
 - text / markdown / json output, ANSI stripping, auto-detection, exit codes, GitHub Action, CI
 
 ## v0.2 — parser coverage (help wanted!)
-- [ ] ESLint stylish output
+- [x] ESLint stylish output (v0.1.2)
 - [ ] Maven / Gradle (JUnit-style console + surefire summaries)
 - [ ] dotnet test / xUnit
 - [ ] RSpec, PHPUnit
