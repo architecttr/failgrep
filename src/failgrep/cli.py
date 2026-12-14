@@ -8,6 +8,13 @@ from . import __version__
 from .core import extract
 from .render import RENDERERS
 
+# Windows konsol/boru hatlarinda Unicode (emoji) cikisini garanti et
+for _s in (sys.stdout, sys.stderr):
+    try:
+        _s.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError):
+        pass
+
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(

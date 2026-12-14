@@ -6,7 +6,7 @@ from failgrep.parsers import strip_ansi
 FIX = pathlib.Path(__file__).parent / "fixtures"
 
 def load(name):
-    return (FIX / name).read_text()
+    return (FIX / name).read_text(encoding="utf-8")
 
 @pytest.mark.parametrize("fixture,expected", [
     ("pytest.log", "pytest"),

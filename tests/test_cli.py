@@ -7,7 +7,7 @@ FIX = pathlib.Path(__file__).parent / "fixtures"
 
 def run(*args):
     return subprocess.run([sys.executable, "-m", "failgrep", *args],
-                          capture_output=True, text=True)
+                          capture_output=True, text=True, encoding="utf-8", errors="replace")
 
 def test_json_exit_code_on_failures():
     p = run(str(FIX / "pytest.log"), "--format", "json")
@@ -36,5 +36,5 @@ def test_missing_file():
 def test_stdin():
     p = subprocess.run([sys.executable, "-m", "failgrep", "--framework", "tsc"],
                        input=(FIX / "tsc.log").read_text(),
-                       capture_output=True, text=True)
+                       capture_output=True, text=True, encoding="utf-8", errors="replace")
     assert p.returncode == 1 and "TS2345" in p.stdout
