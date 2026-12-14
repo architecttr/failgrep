@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/).
 
+## [0.1.1] - 2026-12-15
+
+### Added
+- Visual README with logo + terminal demo (SVG).
+- PyPI release workflow (trusted publishing) + GitHub Release automation.
+
+### Fixed
+- Windows cp1254 console/fixture encoding (UTF-8 everywhere).
+- CI matrix: drop EOL Python 3.9 (unavailable on ubuntu-latest).
+
 ## [0.1.0] - 2026-12-14
 
 ### Added

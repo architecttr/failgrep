@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 480" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+  <rect x="1" y="1" width="858" height="478" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
+  <line x1="1" y1="40" x2="859" y2="40" stroke="#30363d" stroke-width="2"/>
+  <circle cx="26" cy="20" r="7" fill="#ff5f56"/><circle cx="50" cy="20" r="7" fill="#ffbd2e"/><circle cx="74" cy="20" r="7" fill="#27c93f"/>
+  <text x="430" y="25" text-anchor="middle" font-size="14" fill="#8b949e">pytest 2&gt;&amp;1 | failgrep</text>
+  <text x="28" y="78" font-size="15"><tspan fill="#3fb950">$ </tspan><tspan fill="#e6edf3">pytest 2&gt;&amp;1 | failgrep</tspan></text>
+  <text x="28" y="106" font-size="15" fill="#6e7681">  :   ... 117 lines of PASSED / setup / warnings noise ...</text>
+  <text x="28" y="140" font-size="15" font-weight="bold" fill="#58a6ff">failgrep: 3 failure(s) [pytest] from 120 log lines</text>
+  <text x="28" y="172" font-size="15"><tspan fill="#8b949e"> 1. </tspan><tspan fill="#f85149" font-weight="bold">[FAILURE]</tspan><tspan fill="#e6edf3"> tests/test_auth.py::test_login_expired_token</tspan></text>
+  <text x="28" y="196" font-size="15" fill="#d29922">    AssertionError: assert 401 == 200</text>
+  <text x="28" y="226" font-size="15"><tspan fill="#8b949e"> 2. </tspan><tspan fill="#f85149" font-weight="bold">[FAILURE]</tspan><tspan fill="#e6edf3"> tests/test_billing.py::test_invoice_rounding</tspan></text>
+  <text x="28" y="250" font-size="15" fill="#d29922">    assert 19.99 == 20.0</text>
+  <text x="28" y="280" font-size="15"><tspan fill="#8b949e"> 3. </tspan><tspan fill="#f85149" font-weight="bold">[ERROR]</tspan><tspan fill="#e6edf3"> tests/test_billing.py::test_refund_webhook</tspan></text>
+  <text x="28" y="304" font-size="15" fill="#d29922">    fixture 'stripe_client' not found</text>
+  <rect x="28" y="340" width="250" height="70" rx="10" fill="#161b22" stroke="#30363d"/>
+  <text x="153" y="374" text-anchor="middle" font-size="26" font-weight="bold" fill="#3fb950">120 → 8</text>
+  <text x="153" y="398" text-anchor="middle" font-size="14" fill="#8b949e">lines in → out</text>
+  <rect x="300" y="340" width="250" height="70" rx="10" fill="#161b22" stroke="#30363d"/>
+  <text x="425" y="374" text-anchor="middle" font-size="26" font-weight="bold" fill="#3fb950">0</text>
+  <text x="425" y="398" text-anchor="middle" font-size="14" fill="#8b949e">dependencies</text>
+  <rect x="572" y="340" width="260" height="70" rx="10" fill="#161b22" stroke="#30363d"/>
+  <text x="702" y="374" text-anchor="middle" font-size="26" font-weight="bold" fill="#3fb950">100%</text>
+  <text x="702" y="398" text-anchor="middle" font-size="14" fill="#8b949e">local · no telemetry</text>
+  <text x="430" y="452" text-anchor="middle" font-size="14" fill="#6e7681">deterministic regex parsers · text / markdown / json · CI exit codes</text>
+</svg>
