@@ -1,0 +1,21 @@
+Run options: include {:focus=>true}
+..F..F.
+
+Failures:
+
+  1) User#login returns true
+     Failure/Error: expect(subject.login).to be true
+
+       expected true
+            got false
+     # ./spec/user_spec.rb:25:in `block (2 levels) in <top (required)>'
+
+  2) User#balance rounds correctly
+     Failure/Error: expect(subject.balance).to eq(20.0)
+
+       expected: 20.0
+            got: 19.99
+     # ./spec/user_spec.rb:40:in `block (2 levels) in <top (required)>'
+
+Finished in 0.123 seconds
+7 examples, 2 failures

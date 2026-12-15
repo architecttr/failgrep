@@ -1,0 +1,6 @@
+[15-Dec-2026 10:00:00 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function foo() in /var/www/app/index.php:12
+Stack trace:
+#0 {main}
+  thrown in /var/www/app/index.php on line 12
+[15-Dec-2026 10:00:01 UTC] PHP Parse error:  syntax error, unexpected token ";" in /var/www/app/lib.php on line 30
+[15-Dec-2026 10:00:02 UTC] PHP Warning:  Undefined variable $x in /var/www/app/lib.php on line 45

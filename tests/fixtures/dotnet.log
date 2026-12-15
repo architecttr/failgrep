@@ -1,0 +1,6 @@
+  Determining projects to restore...
+  Restored /src/App/App.csproj (in 1 sec).
+/src/App/Program.cs(12,25): error CS0103: The name 'foo' does not exist in the current context [/src/App/App.csproj]
+/src/App/Service.cs(30,9): error CS0029: Cannot implicitly convert type 'string' to 'int' [/src/App/App.csproj]
+Build FAILED.
+    2 Error(s)

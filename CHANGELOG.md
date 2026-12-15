@@ -7,6 +7,12 @@ All notable changes to this project are documented here. Format follows [Keep a 
 ### Added
 - Agent Skill: .agents/skills/failgrep (Codex) + .claude/skills/failgrep (Claude Code), following the open Agent Skills standard.
 
+## [0.2.0] - 2026-12-15
+
+### Added
+- 9 new parsers: gradle, maven, javac, dotnet, phpunit, rspec, php, nginx, gcc (16 total).
+- Fixtures + tests for each; --framework accepts all.
+
 ## [0.1.2] - 2026-12-15
 
 ### Added

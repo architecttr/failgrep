@@ -88,3 +88,76 @@ def test_eslint():
     assert r.failures[0].name == "no-undef"
     assert r.failures[0].location.endswith(":12")
     assert "'foo' is not defined" in r.failures[0].message
+
+
+def test_gradle_detection():
+    assert detect_framework(load("gradle.log")) == "gradle"
+
+def test_gradle():
+    r = extract(load("gradle.log"))
+    assert r.framework == "gradle"
+    assert len(r.failures) == 4
+
+def test_maven_detection():
+    assert detect_framework(load("maven.log")) == "maven"
+
+def test_maven():
+    r = extract(load("maven.log"))
+    assert r.framework == "maven"
+    assert len(r.failures) == 3
+
+def test_javac_detection():
+    assert detect_framework(load("javac.log")) == "javac"
+
+def test_javac():
+    r = extract(load("javac.log"))
+    assert r.framework == "javac"
+    assert len(r.failures) == 2
+
+def test_dotnet_detection():
+    assert detect_framework(load("dotnet.log")) == "dotnet"
+
+def test_dotnet():
+    r = extract(load("dotnet.log"))
+    assert r.framework == "dotnet"
+    assert len(r.failures) == 2
+
+def test_phpunit_detection():
+    assert detect_framework(load("phpunit.log")) == "phpunit"
+
+def test_phpunit():
+    r = extract(load("phpunit.log"))
+    assert r.framework == "phpunit"
+    assert len(r.failures) == 2
+
+def test_rspec_detection():
+    assert detect_framework(load("rspec.log")) == "rspec"
+
+def test_rspec():
+    r = extract(load("rspec.log"))
+    assert r.framework == "rspec"
+    assert len(r.failures) == 2
+
+def test_php_detection():
+    assert detect_framework(load("php.log")) == "php"
+
+def test_php():
+    r = extract(load("php.log"))
+    assert r.framework == "php"
+    assert len(r.failures) == 3
+
+def test_nginx_detection():
+    assert detect_framework(load("nginx.log")) == "nginx"
+
+def test_nginx():
+    r = extract(load("nginx.log"))
+    assert r.framework == "nginx"
+    assert len(r.failures) == 4
+
+def test_gcc_detection():
+    assert detect_framework(load("gcc.log")) == "gcc"
+
+def test_gcc():
+    r = extract(load("gcc.log"))
+    assert r.framework == "gcc"
+    assert len(r.failures) == 3

@@ -110,6 +110,27 @@ Copy-Item .agents\skills\failgrep\SKILL.md "$env:USERPROFILE\.agents\skills\fail
 
 Then in Codex: `$failgrep` (or `/skills`) - or let it activate automatically when a build fails.
 
+## 🧰 Additional frameworks (v0.2.0)
+
+| Framework | Status | Example fixture |
+|---|---|---|
+| gradle | ✅ v0.2 | see tests/fixtures/gradle.log |
+| maven | ✅ v0.2 | see tests/fixtures/maven.log |
+| javac | ✅ v0.2 | see tests/fixtures/javac.log |
+| dotnet | ✅ v0.2 | see tests/fixtures/dotnet.log |
+| phpunit | ✅ v0.2 | see tests/fixtures/phpunit.log |
+| rspec | ✅ v0.2 | see tests/fixtures/rspec.log |
+| php | ✅ v0.2 | see tests/fixtures/php.log |
+| nginx | ✅ v0.2 | see tests/fixtures/nginx.log |
+| gcc | ✅ v0.2 | see tests/fixtures/gcc.log |
+
+Test any of them one by one:
+
+```powershell
+failgrep tests/fixtures/gradle.log --framework gradle
+failgrep tests/fixtures/nginx.log --framework nginx
+```
+
 ## 📄 License
 
 [MIT](LICENSE)

@@ -1,0 +1,6 @@
+gcc -Wall -c main.c
+main.c:12:5: error: implicit declaration of function 'foo' [-Werror=implicit-function-declaration]
+   12 |     foo();
+      |     ^~~
+main.c:30:9: error: incompatible types when assigning to type 'int' from type 'char *'
+make: *** [Makefile:10: main.o] Error 1

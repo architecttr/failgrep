@@ -194,6 +194,154 @@ def parse_eslint(text: str):
     return failures
 
 
+
+
+def _base(path):
+    return path.replace("\\", "/").split("/")[-1]
+
+
+def parse_gradle(text):
+    failures = []
+    lines = text.splitlines()
+    for i, line in enumerate(lines):
+        m = re.match(r"^e:\s+(?:file://)?(.*?):(\d+):(\d+)\s+(.*)$", line)
+        if m:
+            path, ln, col, msg = m.groups()
+            failures.append(Failure("gradle", f"{_base(path)}:{ln}", msg, f"{path}:{ln}", "failure"))
+            continue
+        m = re.match(r"^> Task (\S+) FAILED\s*$", line)
+        if m:
+            failures.append(Failure("gradle", m.group(1), "task failed", "", "failure"))
+            continue
+        if line.strip() == "* What went wrong:":
+            for follow in lines[i + 1:]:
+                if follow.strip():
+                    failures.append(Failure("gradle", "what-went-wrong", follow.strip(), "", "failure"))
+                    break
+            continue
+        m = re.match(r"^> Could not resolve (.*)$", line)
+        if m:
+            failures.append(Failure("gradle", "dependency", m.group(1), "", "failure"))
+    return _dedupe(failures)
+
+
+def parse_maven(text):
+    failures = []
+    for line in text.splitlines():
+        m = re.match(r"^\[ERROR\] (.*\.java):\[(\d+),(\d+)\] (.*)$", line)
+        if m:
+            path, ln, col, msg = m.groups()
+            failures.append(Failure("maven", f"{_base(path)}:{ln}", msg, f"{path}:{ln}", "failure"))
+            continue
+        m = re.match(r"^\[ERROR\] (Failed to execute goal .*)$", line)
+        if m:
+            failures.append(Failure("maven", "goal", m.group(1), "", "failure"))
+    return _dedupe(failures)
+
+
+def parse_javac(text):
+    failures = []
+    for line in text.splitlines():
+        m = re.match(r"^(.*\.java):(\d+): error: (.*)$", line)
+        if m:
+            path, ln, msg = m.groups()
+            failures.append(Failure("javac", f"{_base(path)}:{ln}", msg, f"{path}:{ln}", "failure"))
+    return _dedupe(failures)
+
+
+def parse_dotnet(text):
+    failures = []
+    for line in text.splitlines():
+        m = re.match(r"^(.*)\((\d+),(\d+)\): error (CS\d+): (.*?)(?: \[.*\])?$", line)
+        if m:
+            path, ln, col, code, msg = m.groups()
+            failures.append(Failure("dotnet", code, msg, f"{path}:{ln}", "failure"))
+    return _dedupe(failures)
+
+
+def parse_phpunit(text):
+    failures = []
+    lines = text.splitlines()
+    for i, line in enumerate(lines):
+        m = re.match(r"^\d+\) (.+)$", line)
+        if not m:
+            continue
+        name, msg, loc = m.group(1).strip(), "", ""
+        for follow in lines[i + 1:]:
+            s = follow.strip()
+            if re.match(r"^\d+\)", s):
+                break
+            if not msg and s and not s.startswith("#"):
+                msg = s
+            lm = re.search(r"(\S+\.php):(\d+)", s)
+            if lm and not loc:
+                loc = f"{lm.group(1)}:{lm.group(2)}"
+        failures.append(Failure("phpunit", name, msg, loc, "failure"))
+    return _dedupe(failures)
+
+
+def parse_rspec(text):
+    failures = []
+    lines = text.splitlines()
+    for i, line in enumerate(lines):
+        m = re.match(r"^\s*\d+\) (.+)$", line)
+        if not m:
+            continue
+        name, msg, loc = m.group(1).strip(), "", ""
+        for follow in lines[i + 1:]:
+            s = follow.strip()
+            if re.match(r"^\s*\d+\)", follow):
+                break
+            if s.startswith("Failure/Error:") and not msg:
+                msg = s[len("Failure/Error:"):].strip()
+            lm = re.search(r"# (\S+\.rb):(\d+)", s)
+            if lm and not loc:
+                loc = f"{lm.group(1)}:{lm.group(2)}"
+        failures.append(Failure("rspec", name, msg, loc, "failure"))
+    return _dedupe(failures)
+
+
+def parse_php(text):
+    failures = []
+    for line in text.splitlines():
+        m = re.search(r"PHP (Fatal error|Parse error|Warning|Notice|Deprecated):\s+(.*)$", line)
+        if not m:
+            continue
+        sev, msg = m.group(1), m.group(2)
+        loc = ""
+        lm = re.search(r"in (.*\.php)(?::| on line )(\d+)", msg)
+        if lm:
+            loc = f"{lm.group(1)}:{lm.group(2)}"
+        kind = "warning" if sev in ("Warning", "Notice", "Deprecated") else "error"
+        failures.append(Failure("php", sev, msg, loc, kind))
+    return _dedupe(failures)
+
+
+def parse_nginx(text):
+    failures = []
+    for line in text.splitlines():
+        m = re.match(r"^\S+ \S+ \[(error|crit|emerg|warn|alert)\] (.*)$", line)
+        if m:
+            lvl, rest = m.group(1), m.group(2)
+            kind = "warning" if lvl == "warn" else "failure"
+            failures.append(Failure("nginx", lvl, rest[:200], "", kind))
+    return _dedupe(failures)
+
+
+def parse_gcc(text):
+    failures = []
+    for line in text.splitlines():
+        m = re.match(r"^(.*\.(?:c|h|cc|cpp|cxx|hpp)):(\d+):(\d+): error: (.*)$", line)
+        if m:
+            path, ln, col, msg = m.groups()
+            failures.append(Failure("gcc", f"{_base(path)}:{ln}", msg, f"{path}:{ln}", "failure"))
+            continue
+        m = re.match(r"^make: \*\*\* \[(.*)\] Error (\d+)", line)
+        if m:
+            failures.append(Failure("gcc", "make", f"[{m.group(1)}] Error {m.group(2)}", "", "failure"))
+    return _dedupe(failures)
+
+
 PARSERS = {
     "pytest": parse_pytest,
     "jest": parse_jest,
@@ -201,5 +349,14 @@ PARSERS = {
     "cargo": parse_cargo,
     "tsc": parse_tsc,
     "eslint": parse_eslint,
+    "gradle": parse_gradle,
+    "maven": parse_maven,
+    "javac": parse_javac,
+    "dotnet": parse_dotnet,
+    "phpunit": parse_phpunit,
+    "rspec": parse_rspec,
+    "php": parse_php,
+    "nginx": parse_nginx,
+    "gcc": parse_gcc,
     "generic": parse_generic,
 }

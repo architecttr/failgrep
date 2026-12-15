@@ -1,0 +1,20 @@
+PHPUnit 10.5.0 by Sebastian Bergmann and contributors.
+
+.F.E.                                                               5 / 5 (100%)
+
+Time: 00:00.123, Memory: 10.00 MB
+
+There were 2 failures:
+
+1) Tests\UserTest::testLogin
+Failed asserting that false is true.
+
+/src/tests/UserTest.php:25
+
+2) Tests\UserTest::testBalance
+Failed asserting that 19.99 matches expected 20.0.
+
+/src/tests/UserTest.php:40
+
+FAILURES!
+Tests: 5, Assertions: 8, Failures: 2.

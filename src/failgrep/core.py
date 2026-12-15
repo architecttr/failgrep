@@ -32,6 +32,24 @@ def detect_framework(text: str) -> str:
         return "eslint"
     if re.search(r"^\s+\d+:\d+\s+(error|warning)\s+.+\s{2,}[\w@/-]+\s*$", text, re.M):
         return "eslint"
+    if ("> Task " in text and ("BUILD FAILED" in text or "FAILURE: Build failed" in text)) or re.search(r"^e: file://", text, re.M):
+        return "gradle"
+    if re.search(r"^\[ERROR\]", text, re.M) and ("BUILD FAILURE" in text or "Failed to execute goal" in text):
+        return "maven"
+    if re.search(r"\.java:\d+: error:", text):
+        return "javac"
+    if re.search(r"error CS\d+:", text):
+        return "dotnet"
+    if "PHPUnit" in text and ("There were" in text or "FAILURES!" in text):
+        return "phpunit"
+    if "Failure/Error:" in text and re.search(r"^\s*\d+\)", text, re.M):
+        return "rspec"
+    if re.search(r"PHP (Fatal error|Parse error|Warning|Notice|Deprecated):", text):
+        return "php"
+    if re.search(r"\[(error|crit|emerg|warn|alert)\] \d+#", text):
+        return "nginx"
+    if re.search(r"\.(?:c|h|cc|cpp|cxx|hpp):\d+:\d+: error:", text) or "make: ***" in text:
+        return "gcc"
     return "generic"
 
 
