@@ -9,6 +9,7 @@
   <img src="https://img.shields.io/badge/dependencies-0-brightgreen" alt="Zero dependencies">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT"></a>
   <img src="https://img.shields.io/badge/PRs-welcome-brightgreen" alt="PRs welcome">
+  <a href="https://www.buymeacoffee.com/auralabshub"><img src="https://github.com/architecttr/failgrep/raw/refs/heads/main/assets/bmc-donate-yellow.svg" alt="BMAC"></a>
 </p>
 
 <p align="center"><b>10,000 lines of CI noise → the 8 lines that matter.</b><br>
