@@ -15,7 +15,7 @@ inputs:
 
 outputs:
   failure-count:
-    description: Number of failures found
+    description: Total number of distinct failures before limiting the summary
     value: ${{ steps.distill.outputs.failure-count }}
 
 runs:
@@ -38,5 +38,5 @@ runs:
             with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
                 f.write(render_markdown(result) + "\n")
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
-            f.write(f"failure-count={len(result.failures)}\n")
-        print(f"failgrep: {len(result.failures)} failure(s) [{result.framework}]")
+            f.write(f"failure-count={result.total_failures}\n")
+        print(f"failgrep: {result.total_failures} failure(s) [{result.framework}]")

@@ -18,8 +18,12 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - run: pip install -e . pytest
-      - run: pytest -q
-      - name: Dogfood - distill our own test log
+      - name: Run tests and capture the log
+        shell: bash
         run: |
-          pytest -q 2>&1 | tee pytest.log || true
+          set -o pipefail
+          pytest -q 2>&1 | tee pytest.log
+      - name: Distill our test log
+        if: always() && hashFiles('pytest.log') != ''
+        run: |
           failgrep pytest.log --format md --exit-zero >> "$GITHUB_STEP_SUMMARY"
