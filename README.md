@@ -34,18 +34,28 @@ CI logs are 99% noise. Humans scroll forever; AI agents (Codex, Claude Code, …
 
 ## 🧰 Supported frameworks
 
+Version 0.2.1 includes 16 parsers. Run `failgrep --list-frameworks` to see the names available in your installation.
+
 | Framework | Status | Extracts |
 |---|---|---|
-| pytest | ✅ | FAILED/ERROR entries, assertion messages, file:line |
-| Jest / Vitest | ✅ (partial) | failure blocks, suite failures, file:line |
-| go test | ✅ | `--- FAIL:` tests, file:line, package failures |
-| cargo test | ✅ | FAILED tests, panic location + message |
-| TypeScript (tsc) | ✅ | `error TSxxxx` diagnostics, file:line |
-| ESLint (stylish) | ✅ | rule id, message, file:line, error/warning |
-| generic | ✅ (heuristic) | Python tracebacks, explicit error/fatal lines |
-| Maven/Gradle · .NET · RSpec · PHPUnit | 🗺️ [roadmap](ROADMAP.md) | help wanted! |
+| `pytest` | ✅ | FAILED/ERROR entries, parametrized IDs, assertion messages and available line numbers |
+| `jest` | ✅ (partial Vitest) | failure blocks, suite failures, file:line |
+| `go` | ✅ | failed tests and subtests, file:line, package build and setup errors |
+| `cargo` | ✅ | failed tests, panic location and message |
+| `tsc` | ✅ | TypeScript compiler diagnostics in plain and pretty formats, including configuration errors |
+| `eslint` | ✅ | stylish output, rule ID, message, file:line and severity |
+| `gradle` | ✅ | failed tasks, Kotlin and Java compiler errors, build failure reasons |
+| `maven` | ✅ | Java compiler errors, failed goals, dependency and project errors |
+| `javac` | ✅ | Java compiler messages and file:line |
+| `dotnet` | ✅ | C# compiler codes, messages and file:line |
+| `phpunit` | ✅ | numbered failures and errors, test name, message and file:line |
+| `rspec` | ✅ | failing examples, Failure/Error expressions and Ruby locations |
+| `php` | ✅ | fatal and parse errors, warnings, notices and deprecations |
+| `nginx` | ✅ | error log severity and message |
+| `gcc` | ✅ | C/C++ compiler errors, fatal errors and Make failures |
+| `generic` | ✅ (heuristic) | Python tracebacks and explicit error/fatal lines |
 
-Auto-detection is conservative; force a parser with `--framework`.
+Auto-detection chooses one parser per log. Use `--framework` to select one explicitly.
 
 ## 🛠 Usage
 
@@ -55,26 +65,31 @@ failgrep ci.log                        # file
 failgrep ci.log --format md            # Markdown -> $GITHUB_STEP_SUMMARY
 failgrep ci.log --format json          # structured context for an AI agent
 failgrep ci.log --framework eslint     # force parser (default: auto)
+failgrep ci.log --framework gradle     # Gradle task and compiler errors
+failgrep --list-frameworks             # one parser name per line
 failgrep ci.log --max-failures 50      # default cap 20
-failgrep ci.log --exit-zero            # never fail the pipeline
+failgrep ci.log --exit-zero            # allow findings in a summary step
 ```
 
-**Exit codes:** `0` clean · `1` failures found · `2` usage/IO error.
+**Exit codes** are `0` for no findings, `1` for findings (including reported warnings) and `2` for usage or I/O errors. `--exit-zero` only changes exit code `1` to `0`.
+
+`--max-failures` takes a positive integer. Repeated findings with the same name, message, location and severity are counted once. The first 20 distinct findings are shown by default. JSON keeps `failure_count` equal to the length of `failures`. For a log with 25 distinct findings, the default output has `failure_count` of 20, `total_failures` of 25 and `truncated` set to `true`.
 
 ## 🤖 GitHub Action
 
 ```yaml
 - name: Run tests
+  shell: bash
   run: pytest 2>&1 | tee pytest.log
 
 - name: Distill failures into the job summary
   if: always()
-  uses: architecttr/failgrep@v0.1.3
+  uses: architecttr/failgrep@v0.2.1
   with:
     log-path: pytest.log
 ```
 
-Full example: [`examples/ci-summary.yml`](examples/ci-summary.yml).
+The action reports the full count through `failure-count` and includes up to 20 entries in the job summary. The test step determines the job status. See the [full workflow](examples/ci-summary.yml).
 
 ## 🧠 For AI coding agents
 
@@ -95,7 +110,7 @@ Applying to [Codex for Open Source](https://openai.com/form/codex-for-oss/). How
 
 ## 🗺 Roadmap & 🤝 Contributing
 
-Early but working (v0.1.2): **7 parsers, 23 tests**, CI, GitHub Action, live on PyPI. Adding a framework parser is a self-contained **good first issue** — see [CONTRIBUTING.md](CONTRIBUTING.md) and [ROADMAP.md](ROADMAP.md).
+New parser contributions are welcome. Include an anonymized log and tests for the extracted names, messages and locations. See [CONTRIBUTING.md](CONTRIBUTING.md) and [ROADMAP.md](ROADMAP.md).
 
 ## 🧩 Agent Skill (Codex / Claude Code)
 
@@ -109,27 +124,6 @@ Copy-Item .agents\skills\failgrep\SKILL.md "$env:USERPROFILE\.agents\skills\fail
 ```
 
 Then in Codex: `$failgrep` (or `/skills`) - or let it activate automatically when a build fails.
-
-## 🧰 Additional frameworks (v0.2.0)
-
-| Framework | Status | Example fixture |
-|---|---|---|
-| gradle | ✅ v0.2 | see tests/fixtures/gradle.log |
-| maven | ✅ v0.2 | see tests/fixtures/maven.log |
-| javac | ✅ v0.2 | see tests/fixtures/javac.log |
-| dotnet | ✅ v0.2 | see tests/fixtures/dotnet.log |
-| phpunit | ✅ v0.2 | see tests/fixtures/phpunit.log |
-| rspec | ✅ v0.2 | see tests/fixtures/rspec.log |
-| php | ✅ v0.2 | see tests/fixtures/php.log |
-| nginx | ✅ v0.2 | see tests/fixtures/nginx.log |
-| gcc | ✅ v0.2 | see tests/fixtures/gcc.log |
-
-Test any of them one by one:
-
-```powershell
-failgrep tests/fixtures/gradle.log --framework gradle
-failgrep tests/fixtures/nginx.log --framework nginx
-```
 
 ## 📄 License
 

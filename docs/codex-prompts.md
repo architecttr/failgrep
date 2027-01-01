@@ -2,19 +2,16 @@
 Ready-to-run prompts (Codex CLI / ChatGPT-Codex, repo root). Conventions: AGENTS.md.
 Process: docs/codex-workflows.md.
 
-## Add the next parser -> create a REAL Codex PR
+## Extend the Gradle parser
 ```text
-Read AGENTS.md and src/failgrep/parsers.py. Add a Gradle/Maven (JUnit-style) parser:
-1) tests/fixtures/gradle.log: realistic console output with a failed test
+Read AGENTS.md and src/failgrep/parsers.py. Add JUnit-style Gradle test results.
+1) Create tests/fixtures/gradle-junit.log with a failed test
    (e.g. "com.acme.AppTest > testFoo FAILED" + assertion) and a
    "X tests completed, Y failed" summary.
-2) parse_gradle(text) -> list[Failure]: test name, message, file:line if present.
-   Register in PARSERS. Stdlib only.
-3) Conservative detection in core.detect_framework -> "gradle".
-4) Add "gradle" to cli --framework choices.
-5) Tests: detection, count, names/messages/locations.
-6) Update README framework table + CHANGELOG.
-Run pytest (all pass). Open PR "feat: Gradle/Maven parser".
+2) Test detection, count, names, messages and locations.
+3) Extend parse_gradle(text) and preserve existing task and compiler errors.
+4) Update the README framework table and CHANGELOG.
+Run pytest and report the results.
 ```
 
 ## PR review

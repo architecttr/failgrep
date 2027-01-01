@@ -6,9 +6,11 @@
 
 ## v0.2 — parser coverage (help wanted!)
 - [x] ESLint stylish output (v0.1.2)
-- [ ] Maven / Gradle (JUnit-style console + surefire summaries)
+- [x] Maven and Gradle build errors, javac and C# compiler diagnostics
+- [x] RSpec, PHPUnit, PHP, nginx and GCC/Make
+- [x] Installed parser listing and full counts for capped reports (v0.2.1)
+- [ ] Gradle JUnit console results and Maven Surefire summaries
 - [ ] dotnet test / xUnit
-- [ ] RSpec, PHPUnit
 - [ ] Vitest-specific formats (beyond Jest compatibility)
 - [ ] `--include-excerpt` for richer failure context blocks
 

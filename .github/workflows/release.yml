@@ -18,8 +18,24 @@ jobs:
           pytest -q
       - name: Build sdist + wheel
         run: |
-          pip install build
+          python -m pip install build twine
           python -m build
+          python -m twine check --strict dist/*
+      - name: Verify the installed wheel against the release tag
+        run: |
+          python -m pip install --force-reinstall --no-deps dist/*.whl
+          python - <<'PY'
+          import os
+          from importlib.metadata import version
+          import failgrep
+
+          tag = os.environ["GITHUB_REF_NAME"]
+          package = version("failgrep")
+          if tag != f"v{package}" or failgrep.__version__ != package:
+              raise SystemExit(f"Version mismatch: tag={tag}, package={package}, module={failgrep.__version__}")
+          PY
+          failgrep --version
+          failgrep tests/fixtures/gradle.log --framework gradle --exit-zero
       - uses: actions/upload-artifact@v4
         with:
           name: dist
