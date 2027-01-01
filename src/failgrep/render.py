@@ -7,10 +7,15 @@ from dataclasses import asdict
 from .core import Result
 
 
+def _count(result: Result) -> str:
+    shown = len(result.failures)
+    return f"{shown} of {result.total_failures}" if result.truncated else str(shown)
+
+
 def render_text(result: Result) -> str:
     if not result.failures:
         return f"failgrep: no failures found ({result.lines_scanned} lines scanned, {result.framework})"
-    out = [f"failgrep: {len(result.failures)} failure(s) [{result.framework}] "
+    out = [f"failgrep: {_count(result)} failure(s) [{result.framework}] "
            f"from {result.lines_scanned} log lines", ""]
     for i, f in enumerate(result.failures, 1):
         loc = f"  ({f.location})" if f.location else ""
@@ -26,7 +31,7 @@ def render_text(result: Result) -> str:
 def render_markdown(result: Result) -> str:
     if not result.failures:
         return f"### \u2705 failgrep: no failures found\n\nScanned {result.lines_scanned} log lines (`{result.framework}`)."
-    out = [f"### \u274c failgrep: {len(result.failures)} failure(s) \u2014 `{result.framework}`",
+    out = [f"### \u274c failgrep: {_count(result)} failure(s) \u2014 `{result.framework}`",
            "", f"Distilled from **{result.lines_scanned}** log lines.", ""]
     for f in result.failures:
         loc = f" \u2014 `{f.location}`" if f.location else ""
@@ -45,6 +50,7 @@ def render_json(result: Result) -> str:
             "framework": result.framework,
             "lines_scanned": result.lines_scanned,
             "failure_count": len(result.failures),
+            "total_failures": result.total_failures,
             "truncated": result.truncated,
             "failures": [asdict(f) for f in result.failures],
         },

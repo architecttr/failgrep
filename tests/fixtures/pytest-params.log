@@ -1,0 +1,8 @@
+============================= test session starts ==============================
+------------------------------ Captured log call -------------------------------
+ERROR    root:test_items.py:7 an expected message
+=========================== short test summary info ============================
+FAILED test_items.py::test_label[one two] - assert 1 == 2
+FAILED test_items.py::test_label[three - four] - AssertionError: x - y
+FAILED test_items.py::test_label[abc] - assert [1] == [2]
+ERROR test_items.py::test_create - fixture 'db' not found

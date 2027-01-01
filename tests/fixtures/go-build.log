@@ -1,0 +1,4 @@
+# example.com/app/pkg
+pkg/main.go:18:2: undefined: connect
+FAIL	example.com/app/pkg [build failed]
+FAIL

@@ -1,0 +1,10 @@
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+
+Could not compile settings file '/work/settings.gradle'.
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+
+BUILD FAILED in 1s

@@ -1,0 +1,6 @@
+[INFO] Scanning for projects...
+[ERROR] Non-resolvable parent POM for com.example:app:1.0
+[INFO] BUILD FAILURE
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] https://example.org/help

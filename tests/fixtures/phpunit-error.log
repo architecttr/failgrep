@@ -1,0 +1,11 @@
+PHPUnit 10.5.0 by Sebastian Bergmann and contributors.
+
+There was 1 error:
+
+1) Tests\UserTest::testLogin
+TypeError: Invalid response
+
+/src/tests/UserTest.php:42
+
+ERRORS!
+Tests: 1, Assertions: 0, Errors: 1.

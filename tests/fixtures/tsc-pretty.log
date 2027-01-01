@@ -1,0 +1,4 @@
+src/app.ts:4:12 - error TS2304: Cannot find name 'item'.
+src/main.ts:4:12 - error TS2304: Cannot find name 'item'.
+
+Found 2 errors in 2 files.

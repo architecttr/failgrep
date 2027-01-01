@@ -1,0 +1,6 @@
+> Task :compileJava FAILED
+/src/App.java:8: error: cannot find symbol
+        Foo.run();
+        ^
+1 error
+BUILD FAILED in 4s

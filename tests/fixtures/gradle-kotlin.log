@@ -1,0 +1,2 @@
+e: file:///C:/work/My%20App/src/App.kt:15:4: Unresolved reference: xyz
+e: file:///src/Main.kt:8:10: Type mismatch: expected Int

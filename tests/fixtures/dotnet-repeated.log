@@ -1,0 +1,6 @@
+src/A.cs(1,2): error CS1002: ; expected [App.csproj]
+src/B.cs(7,2): error CS1002: ; expected [App.csproj]
+Build FAILED.
+src/A.cs(1,2): error CS1002: ; expected [App.csproj]
+src/B.cs(7,2): error CS1002: ; expected [App.csproj]
+    2 Error(s)

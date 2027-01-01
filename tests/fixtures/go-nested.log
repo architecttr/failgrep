@@ -1,0 +1,7 @@
+=== RUN   TestClient
+=== RUN   TestClient/timeout
+--- FAIL: TestClient (0.01s)
+    --- FAIL: TestClient/timeout (0.01s)
+        client_test.go:75: wanted timeout
+FAIL
+FAIL	example.com/client	0.012s
